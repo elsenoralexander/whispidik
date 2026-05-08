@@ -1,0 +1,99 @@
+name: Whispidik
+options:
+  bundleIdPrefix: com.whispidik
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+packages:
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit
+    from: "0.9.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_BITCODE: NO
+
+targets:
+  WhispidikCore:
+    type: framework
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: ../src/core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.whispidik.app.core
+        SWIFT_VERSION: "5.9"
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+        BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+    dependencies:
+      - package: WhisperKit
+
+  Whispidik:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: ../src/app
+    resources:
+      - path: ../src/app/Assets.xcassets
+        optional: true
+    entitlements:
+      path: Whispidik.entitlements
+    info:
+      path: ../src/app/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.whispidik.app
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_FILE: src/app/Info.plist
+        CODE_SIGN_ENTITLEMENTS: config/Whispidik.entitlements
+    dependencies:
+      - target: WhispidikCore
+      - package: WhisperKit
+
+  WhispidikKeyboard:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: ../src/keyboard-extension
+    entitlements:
+      path: WhispidikKeyboard.entitlements
+    info:
+      path: ../src/keyboard-extension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.whispidik.app.keyboard
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_FILE: src/keyboard-extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: config/WhispidikKeyboard.entitlements
+    dependencies:
+      - target: WhispidikCore
+
+schemes:
+  Whispidik:
+    build:
+      targets:
+        Whispidik: all
+        WhispidikKeyboard: all
+        WhispidikCore: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - WhispidikTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
