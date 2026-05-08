@@ -166,7 +166,7 @@ private struct ModelRow: View {
             } label: {
                 Image(systemName: "arrow.down.circle")
                     .font(.system(size: 22))
-                    .foregroundStyle(.accentColor)
+                    .foregroundStyle(Color.accentColor)
             }
             .buttonStyle(.plain)
 

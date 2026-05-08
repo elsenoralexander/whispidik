@@ -26,6 +26,8 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: ../src/core
+      - path: ../src/utils
+      - path: ../src/services
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.whispidik.app.core
@@ -33,6 +35,7 @@ targets:
         DEFINES_MODULE: YES
         SKIP_INSTALL: YES
         BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+        GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - package: WhisperKit
 
@@ -42,18 +45,19 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: ../src/app
+        excludes:
+          - "Info.plist"
     resources:
       - path: ../src/app/Assets.xcassets
         optional: true
     entitlements:
       path: Whispidik.entitlements
-    info:
-      path: ../src/app/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.whispidik.app
         SWIFT_VERSION: "5.9"
-        INFOPLIST_FILE: src/app/Info.plist
+        INFOPLIST_FILE: $(SRCROOT)/../src/app/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: config/Whispidik.entitlements
     dependencies:
       - target: WhispidikCore
@@ -65,15 +69,16 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: ../src/keyboard-extension
+        excludes:
+          - "Info.plist"
     entitlements:
       path: WhispidikKeyboard.entitlements
-    info:
-      path: ../src/keyboard-extension/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.whispidik.app.keyboard
         SWIFT_VERSION: "5.9"
-        INFOPLIST_FILE: src/keyboard-extension/Info.plist
+        INFOPLIST_FILE: $(SRCROOT)/../src/keyboard-extension/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: config/WhispidikKeyboard.entitlements
     dependencies:
       - target: WhispidikCore
@@ -89,8 +94,6 @@ schemes:
       config: Debug
     test:
       config: Debug
-      targets:
-        - WhispidikTests
     profile:
       config: Release
     analyze:

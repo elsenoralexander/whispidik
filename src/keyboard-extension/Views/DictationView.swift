@@ -1,4 +1,5 @@
 import SwiftUI
+import WhispidikCore
 
 // MARK: - DictationView
 
@@ -236,36 +237,8 @@ private struct ProcessingIndicator: View {
 import Observation
 
 #Preview("Idle") {
-    let vm = DictationViewModel()
-    return DictationView(
-        viewModel: vm,
-        onMicTap: {},
-        onClear: {},
-        onNextKeyboard: {},
-        onLanguageToggle: {}
-    )
-    .frame(height: 200)
-}
-
-#Preview("Recording") {
-    let vm = DictationViewModel()
-    vm.audioState = .recording(level: 0.65)
-    vm.partialText = "Hola, estoy grabando un mensaje de voz…"
-    return DictationView(
-        viewModel: vm,
-        onMicTap: {},
-        onClear: {},
-        onNextKeyboard: {},
-        onLanguageToggle: {}
-    )
-    .frame(height: 200)
-}
-
-#Preview("Processing") {
-    let vm = DictationViewModel()
-    vm.audioState = .processing
-    return DictationView(
-        viewModel: vm,
+    DictationView(
+        viewModel: DictationViewModel(),
         onMicTap: {},
         onClear: {},
         onNextKeyboard: {},
